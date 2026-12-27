@@ -1,0 +1,261 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>13 haftalık nakit kokpiti</title>
+<meta name="claude:search" content="13 haftalık nakit akışı tahmini. Tahsilat ve ödeme kalemleri girilir, gecikme ve gider senaryoları denenir, nakdin asgari seviyenin altına düştüğü haftalar görülür. CFO ve finans ekibi için hazine kokpiti.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* yerleşim: başlık, 4 gösterge, grafik + senaryo, haftalık tablo, kalemler */
+:root{--bg:#eef1f3;--card:#fff;--fg:#14222b;--mut:#5b6b75;--line:#d5dde2;--acc:#0b5c73;--good:#1d7a4f;--bad:#b3362b;--badbg:#fbe9e7;--warn:#8a5a00;--warnbg:#fff3d6;
+--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e161b;--card:#152128;--fg:#e4ecf0;--mut:#93a5af;--line:#2a3b45;--acc:#5cc0da;--good:#5fce97;--bad:#ff8a7d;--badbg:#3a1f1d;--warn:#f0c46a;--warnbg:#352b14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e161b;--card:#152128;--fg:#e4ecf0;--mut:#93a5af;--line:#2a3b45;--acc:#5cc0da;--good:#5fce97;--bad:#ff8a7d;--badbg:#3a1f1d;--warn:#f0c46a;--warnbg:#352b14;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px}
+main{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:22px;margin:0}h2{font-size:15px;margin:0 0 10px}
+.mut{color:var(--mut)}
+.lang{display:flex}.lang button{border-radius:0;font-weight:600;font-size:12px;padding:7px 12px}
+.lang button:first-child{border-radius:6px 0 0 6px}.lang button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.lang button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+header,.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.bar{justify-content:flex-start}
+label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}
+input,select,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:0}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi b{display:block;font:600 22px var(--mono);white-space:nowrap}
+.kpi span{font-size:12px;color:var(--mut)}
+.alert{padding:10px 14px;border-radius:8px;background:var(--warnbg);color:var(--warn);font-weight:500}
+.mid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
+.side{display:flex;flex-direction:column;gap:14px}
+input[type=range]{padding:0;border:0;accent-color:var(--acc)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--mut);font-weight:500;text-align:right}
+th:first-child,td:first-child{text-align:left}
+tr.low td{background:var(--badbg)}
+.neg{color:var(--bad)}.pos{color:var(--good)}
+.items th{text-align:left}
+.items input,.items select{width:100%}
+.items td{padding:4px}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--mut);font:11px var(--mono)}
+@media(max-width:860px){.mid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.kpi b{font-size:17px}}
+</style>
+<main>
+<header>
+ <div><h1 data-i="title">13 haftalık nakit kokpiti</h1><div class="mut" id="status">Örnek veriler gösteriliyor</div></div>
+ <div class="bar">
+  <div class="lang" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr" lang="tr">TR</button><button type="button" data-lang="en" lang="en">EN</button></div>
+  <label><span data-i="start">Başlangıç haftası</span><input type="date" id="start"></label>
+  <label><span data-i="opening">Açılış nakdi (TL)</span><input id="opening" class="num" inputmode="numeric" size="12"></label>
+  <label><span data-i="floor">Asgari nakit (TL)</span><input id="floor" class="num" inputmode="numeric" size="12"></label>
+ </div>
+</header>
+<div class="alert" id="alert"></div>
+<div class="kpis" id="kpis"></div>
+<div class="mid">
+ <section class="card"><h2 data-i="chartH">Hafta sonu nakit ve net akış (milyon TL)</h2><div id="chart"></div></section>
+ <section class="card side">
+  <h2 style="margin:0" data-i="scen">Senaryo</h2>
+  <label><span><span data-i="delay">Tahsilat gecikmesi</span>: <b id="delayV"></b></span><input type="range" id="delay" min="0" max="4" step="1"></label>
+  <label><span><span data-i="rate">Tahsilat oranı</span>: <b id="rateV"></b></span><input type="range" id="rate" min="60" max="110" step="1"></label>
+  <label><span><span data-i="cost">Ödemelerde değişim</span>: <b id="costV"></b></span><input type="range" id="cost" min="-20" max="30" step="1"></label>
+  <button id="reset" data-i="reset">Senaryoyu sıfırla</button>
+  <div><h2 data-i="drivers">En düşük haftanın büyük ödemeleri</h2><div id="drivers"></div></div>
+ </section>
+</div>
+<section class="card"><h2 data-i="weeksH">Haftalık görünüm (TL)</h2><div class="scroll"><table id="weeks"></table></div></section>
+<section class="card">
+ <div class="bar" style="justify-content:space-between;margin-bottom:8px">
+  <h2 data-i="itemsH">Tahsilat ve ödeme kalemleri</h2>
+  <div class="bar">
+   <button id="add" data-i="add">Kalem ekle</button>
+   <label style="cursor:pointer"><span data-i="import">CSV içe aktar (ad;tür;tutar;ilk tarih;sıklık)</span><input type="file" id="file" accept=".csv,.txt"></label>
+   <button id="export" hidden data-i="export">CSV indir</button>
+   <button id="clear" data-i="clear">Boş başla</button>
+  </div>
+ </div>
+ <div class="scroll"><table class="items" id="items"></table></div>
+</section>
+</main>
+<script>
+const T={
+tr:{locale:"tr-TR",dlocale:"tr-TR",title:"13 haftalık nakit kokpiti",start:"Başlangıç haftası",opening:"Açılış nakdi (TL)",floor:"Asgari nakit (TL)",chartH:"Hafta sonu nakit ve net akış (milyon TL)",scen:"Senaryo",delay:"Tahsilat gecikmesi",rate:"Tahsilat oranı",cost:"Ödemelerde değişim",reset:"Senaryoyu sıfırla",drivers:"En düşük haftanın büyük ödemeleri",weeksH:"Haftalık görünüm (TL)",itemsH:"Tahsilat ve ödeme kalemleri",add:"Kalem ekle",import:"CSV içe aktar (ad;tür;tutar;ilk tarih;sıklık)",export:"CSV indir",clear:"Boş başla",confirm:"Tüm kalemler silinsin mi?",
+ freq:{once:"Tek sefer",weekly:"Haftalık",biweekly:"2 haftada bir",monthly:"Aylık"},types:{in:"Tahsilat",out:"Ödeme"},csvHead:"ad;tür;tutar;ilk tarih;sıklık",file:"nakit-kalemleri.csv",newItem:"Yeni kalem",
+ names:["Yurt içi tahsilat","İhracat tahsilatı","Kira ve diğer gelir","Tedarikçi ödemeleri","Maaşlar","SGK ve muhtasar","KDV","Kredi taksiti","Kira","Genel giderler","Makine yatırımı","Geçici vergi"],
+ m:" mn",pct:n=>"%"+n,sign:n=>(n>0?"+":"")+"%"+n,weeks:n=>n+" hafta",k1:"13. hafta sonu nakit",k1s:d=>d+" mn açılışa göre",k2:"En düşük nakit",k2s:(n,d)=>n+". hafta, "+d,k3:"Asgari altındaki hafta",k3s:"13 haftanın içinde",k4:"Gereken ek finansman",k4y:"asgari nakdi korumak için",k4n:"ek kaynak gerekmiyor",
+ alert:(n,d,neg,left)=>`${n}. haftada (${d}) nakit asgari seviyenin altına iniyor${neg?" ve eksiye düşüyor":""}. ${left?"Kaynağı bu tarihten önce ayarlamak için "+left+" hafta var.":"Kaynak hemen gerekiyor."}`,
+ cols:["Hafta","Açılış","Tahsilat","Ödeme","Net","Kapanış"],icols:["Kalem","Tür","Tutar (TL)","İlk tarih","Sıklık"],aName:"Kalem adı",aAmt:"Tutar",del:"Sil",noPay:"Bu haftada ödeme yok.",noItems:'Henüz kalem yok. "Kalem ekle" ile başlayın veya CSV yükleyin.',chartAria:"Haftalık nakit grafiği",min:"asgari",net:"net",close:"kapanış",
+ sSample:"Örnek veriler gösteriliyor",sSampleSaved:"Örnek veriler (değişiklikler kaydedildi)",sSaved:"Kaydedildi",sFail:"Kaydedilemedi. Verinizi CSV indirerek saklayın.",sLocal:"Yalnızca bu tarayıcıda saklanıyor",sImport:(n,b)=>`${n} kalem eklendi${b?`, ${b} satır okunamadı`:""}`,sLast:"Bu tarayıcıdaki son hal",sDl:"İndirme tamamlanmadı",sLoaded:"Kayıtlı plan yüklendi",sRead:"Kayıtlı plan okunamadı, bu oturumdaki değişiklikler sunucuya yazılmayacak"},
+en:{locale:"en-US",dlocale:"en-GB",title:"13-week cash cockpit",start:"First week",opening:"Opening cash (TL)",floor:"Minimum cash (TL)",chartH:"Week-end cash and net flow (TL million)",scen:"Scenario",delay:"Collection delay",rate:"Collection rate",cost:"Change in payments",reset:"Reset scenario",drivers:"Largest payments in the lowest week",weeksH:"Weekly view (TL)",itemsH:"Receipts and payments",add:"Add item",import:"Import CSV (name;type;amount;first date;frequency)",export:"Download CSV",clear:"Start empty",confirm:"Delete all items?",
+ freq:{once:"One-off",weekly:"Weekly",biweekly:"Every 2 weeks",monthly:"Monthly"},types:{in:"Receipt",out:"Payment"},csvHead:"name;type;amount;first date;frequency",file:"cash-items.csv",newItem:"New item",
+ names:["Domestic collections","Export collections","Rent and other income","Supplier payments","Salaries","Social security and withholding","VAT","Loan instalment","Rent","General expenses","Machinery investment","Advance corporate tax"],
+ m:"M",pct:n=>n+"%",sign:n=>(n>0?"+":"")+n+"%",weeks:n=>n+(n===1?" week":" weeks"),k1:"Cash at end of week 13",k1s:d=>d+"M vs. opening",k2:"Lowest cash",k2s:(n,d)=>"Week "+n+", "+d,k3:"Weeks below minimum",k3s:"out of 13",k4:"Extra funding needed",k4y:"to hold the minimum",k4n:"no extra funding needed",
+ alert:(n,d,neg,left)=>`Cash drops below the minimum in week ${n} (${d})${neg?" and turns negative":""}. ${left?"You have "+left+(left===1?" week":" weeks")+" to arrange funding before then.":"Funding is needed now."}`,
+ cols:["Week","Opening","Receipts","Payments","Net","Closing"],icols:["Item","Type","Amount (TL)","First date","Frequency"],aName:"Item name",aAmt:"Amount",del:"Delete",noPay:"No payments this week.",noItems:'No items yet. Use "Add item" or import a CSV.',chartAria:"Weekly cash chart",min:"minimum",net:"net",close:"closing",
+ sSample:"Showing sample data",sSampleSaved:"Sample data (changes saved)",sSaved:"Saved",sFail:"Could not save. Download a CSV to keep your data.",sLocal:"Stored in this browser only",sImport:(n,b)=>`${n} ${n===1?"item":"items"} added${b?`, ${b} ${b===1?"row":"rows"} could not be read`:""}`,sLast:"Last state in this browser",sDl:"Download did not finish",sLoaded:"Saved plan loaded",sRead:"Could not read the saved plan, changes in this session will not be saved to the server"}};
+let lang="tr";try{if(localStorage.getItem("nakit-lang")==="en")lang="en"}catch(e){}
+let L=T[lang];
+const I=(n,t,a,d,f)=>({n,t,a,d,f});
+const sample=()=>({sample:true,start:"2026-12-28",opening:8500000,floor:3000000,delay:0,rate:100,cost:0,items:[
+I("Yurt içi tahsilat","in",4300000,"2026-12-29","weekly"),I("İhracat tahsilatı","in",3400000,"2027-01-07","biweekly"),I("Kira ve diğer gelir","in",450000,"2027-01-05","monthly"),
+I("Tedarikçi ödemeleri","out",3400000,"2026-12-31","weekly"),I("Maaşlar","out",4800000,"2027-01-05","monthly"),I("SGK ve muhtasar","out",2100000,"2027-01-26","monthly"),
+I("KDV","out",1900000,"2027-01-28","monthly"),I("Kredi taksiti","out",1250000,"2027-01-15","monthly"),I("Kira","out",600000,"2027-01-04","monthly"),I("Genel giderler","out",350000,"2026-12-30","weekly"),
+I("Makine yatırımı","out",5500000,"2027-02-10","once"),I("Geçici vergi","out",2400000,"2027-02-17","once")]});
+let S=sample();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Math.round(n).toLocaleString(L.locale);
+const mil=n=>(n/1e6).toLocaleString(L.locale,{maximumFractionDigits:1,minimumFractionDigits:1});
+/* 1.250.000 ve 1,250,000 aynı okunur; tek ayraçtan sonra 3 hane yoksa ondalıktır */
+const parseNum=s=>{let x=String(s).replace(/[^\d.,-]/g,"");const d=x.lastIndexOf("."),c=x.lastIndexOf(",");
+ if(d>=0&&c>=0){const dec=d>c?".":",";x=x.split(dec==="."?",":".").join("").replace(",",".")}
+ else if(/^-?\d{1,3}([.,]\d{3})+$/.test(x))x=x.replace(/[.,]/g,"");else x=x.replace(",",".");
+ const v=Number(x);return isFinite(v)?v:0};
+const day=s=>{const [y,m,d]=String(s).split("-").map(Number);return Date.UTC(y,m-1,d)};
+const short=ms=>new Date(ms).toLocaleDateString(L.dlocale,{day:"2-digit",month:"short",timeZone:"UTC"});
+const WK=7*864e5;
+
+function dates(it,end){
+ const first=day(it.d),out=[];if(!isFinite(first))return out;
+ if(it.f==="once")return [first];
+ const f=new Date(first);
+ for(let k=0;k<600;k++){
+  let t;
+  if(it.f==="monthly"){const y=f.getUTCFullYear(),m=f.getUTCMonth()+k;t=Date.UTC(y,m,Math.min(f.getUTCDate(),new Date(Date.UTC(y,m+1,0)).getUTCDate()))}
+  else t=first+k*(it.f==="weekly"?1:2)*WK;
+  if(t>=end)break;out.push(t);
+ }
+ return out;
+}
+function compute(){
+ const t0=day(S.start),end=t0+13*WK;
+ const w=Array.from({length:13},(_,i)=>({from:t0+i*WK,in:0,out:0,parts:[]}));
+ for(const it of S.items){
+  for(const t of dates(it,end)){
+   let i=Math.floor((t-t0)/WK);if(i<0)continue;
+   if(it.t==="in"){i+=S.delay;if(i<13)w[i].in+=it.a*S.rate/100}
+   else if(i<13){const a=it.a*(1+S.cost/100);w[i].out+=a;w[i].parts.push([it.n,a])}
+  }
+ }
+ let c=S.opening;for(const x of w){x.open=c;x.net=x.in-x.out;c+=x.net;x.close=c}
+ return w;
+}
+function chart(w){
+ const W=800,H=300,M=46,R=8,T=12,B=26;
+ const vals=w.flatMap(x=>[x.close,x.net]).concat(S.floor,0,S.opening);
+ let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo||1)*.06;hi+=pad;if(lo<0)lo-=pad;
+ const y=v=>T+(hi-v)/(hi-lo||1)*(H-T-B),step=(W-M-R)/13,x=i=>M+step*(i+.5);
+ const raw=(hi-lo)/5,p=10**Math.floor(Math.log10(raw||1)),tick=[1,2,5,10].map(m=>m*p).find(s=>s>=raw)||p;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L.chartAria}">`;
+ for(let v=Math.ceil(lo/tick)*tick;v<=hi;v+=tick)s+=`<line x1="${M}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${M-6}" y="${y(v)+4}" text-anchor="end">${mil(v)}</text>`;
+ w.forEach((d,i)=>{const a=y(Math.max(d.net,0)),b=y(Math.min(d.net,0));
+  s+=`<rect x="${x(i)-step*.25}" y="${a}" width="${step*.5}" height="${Math.max(b-a,1)}" fill="var(--${d.net<0?"bad":"good"})" opacity=".35"><title>${short(d.from)} ${L.net}: ${fmt(d.net)} TL</title></rect>`;
+  if(i%2==0)s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${short(d.from)}</text>`});
+ s+=`<line x1="${M}" x2="${W-R}" y1="${y(S.floor)}" y2="${y(S.floor)}" stroke="var(--bad)" stroke-dasharray="6 4"/><text x="${W-R}" y="${y(S.floor)-5}" text-anchor="end" style="fill:var(--bad)">${L.min}</text>`;
+ s+=`<polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="${w.map((d,i)=>x(i)+","+y(d.close)).join(" ")}"/>`;
+ w.forEach((d,i)=>s+=`<circle cx="${x(i)}" cy="${y(d.close)}" r="4" fill="var(--${d.close<S.floor?"bad":"acc"})"><title>${short(d.from)} ${L.close}: ${fmt(d.close)} TL</title></circle>`);
+ $("chart").innerHTML=s+"</svg>";
+}
+function results(){
+ const w=compute(),min=w.reduce((a,b)=>b.close<a.close?b:a),mi=w.indexOf(min);
+ const under=w.filter(x=>x.close<S.floor),gap=Math.max(0,S.floor-min.close),endc=w[12].close,d=endc-S.opening;
+ $("delayV").textContent=L.weeks(S.delay);$("rateV").textContent=L.pct(S.rate);$("costV").textContent=L.sign(S.cost);
+ const k=(l,v,sub,c="")=>`<div class="card kpi"><span>${l}</span><b class="${c}">${v}</b><span>${sub}</span></div>`;
+ $("kpis").innerHTML=k(L.k1,mil(endc)+L.m,L.k1s((d>=0?"+":"")+mil(d)),endc<S.floor?"neg":"")
+  +k(L.k2,mil(min.close)+L.m,L.k2s(mi+1,short(min.from)),min.close<S.floor?"neg":"")
+  +k(L.k3,under.length,L.k3s,under.length?"neg":"pos")
+  +k(L.k4,mil(gap)+L.m,gap?L.k4y:L.k4n,gap?"neg":"pos");
+ const al=$("alert");al.hidden=!under.length;
+ if(under.length){const f=w.indexOf(under[0]);al.textContent=L.alert(f+1,short(under[0].from),under[0].close<0,f)}
+ chart(w);
+ $("drivers").innerHTML=min.parts.sort((a,b)=>b[1]-a[1]).slice(0,4).map(([n,a])=>`<div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(n)}</span><span class="num">${mil(a)}${L.m}</span></div>`).join("")||`<span class="mut">${L.noPay}</span>`;
+ $("weeks").innerHTML="<tr>"+L.cols.map(c=>`<th>${c}</th>`).join("")+"</tr>"+w.map((x,i)=>`<tr class="${x.close<S.floor?"low":""}"><td>${i+1}. ${short(x.from)}${x.close<S.floor?" ⚠":""}</td><td class="num">${fmt(x.open)}</td><td class="num">${fmt(x.in)}</td><td class="num">${fmt(x.out)}</td><td class="num ${x.net<0?"neg":"pos"}">${fmt(x.net)}</td><td class="num"><b>${fmt(x.close)}</b></td></tr>`).join("");
+}
+function form(){
+ $("start").value=S.start;$("opening").value=fmt(S.opening);$("floor").value=fmt(S.floor);
+ for(const k of["delay","rate","cost"])$(k).value=S[k];
+ const o=(m,v)=>Object.entries(m).map(([k,l])=>`<option value="${k}"${k===v?" selected":""}>${l}</option>`).join("");
+ $("items").innerHTML="<tr>"+L.icols.map(c=>`<th>${c}</th>`).join("")+"<th></th></tr>"+(S.items.map((it,i)=>`<tr data-i="${i}"><td style="min-width:180px"><input id="n${i}" data-k="n" value="${esc(it.n)}" aria-label="${L.aName}"></td><td style="min-width:110px"><select id="t${i}" data-k="t" aria-label="${L.icols[1]}">${o(L.types,it.t)}</select></td><td style="min-width:130px"><input id="a${i}" data-k="a" class="num" inputmode="numeric" value="${fmt(it.a)}" aria-label="${L.aAmt}"></td><td style="min-width:140px"><input id="d${i}" type="date" data-k="d" value="${esc(it.d)}" aria-label="${L.icols[3]}"></td><td style="min-width:130px"><select id="f${i}" data-k="f" aria-label="${L.icols[4]}">${o(L.freq,it.f)}</select></td><td><button data-del="${i}" aria-label="${L.del}">${L.del}</button></td></tr>`).join("")||`<tr><td colspan="6" class="mut">${L.noItems}</td></tr>`);
+}
+function clean(v){
+ const n=(x,d)=>Number.isFinite(+x)?+x:d,base=sample();
+ return {sample:!!v.sample,start:/^\d{4}-\d\d-\d\d$/.test(v.start)?v.start:base.start,opening:n(v.opening,0),floor:n(v.floor,0),delay:Math.min(4,Math.max(0,Math.round(n(v.delay,0)))),rate:n(v.rate,100),cost:n(v.cost,0),
+ items:(Array.isArray(v.items)?v.items:[]).map(i=>I(String(i.n??""),i.t==="in"?"in":"out",n(i.a,0),String(i.d??""),T.tr.freq[i.f]?i.f:"once"))};
+}
+/* kayıt: önce okunur, sonra yalnızca değişiklikte yazılır */
+let ref=null,timer,touched=false,writing=false,again=false;
+let status=["sSample"];
+const say=(k,...a)=>{status=[k,...a];const v=L[k];$("status").textContent=typeof v==="function"?v(...a):v};
+/* örnek kalem adlarını seçili dile çevirir; kullanıcının yazdığı adlara dokunmaz */
+function localizeNames(){const o=T[lang==="tr"?"en":"tr"].names;for(const it of S.items){const k=o.indexOf(it.n);if(k>=0)it.n=L.names[k]}}
+function applyLang(){
+ L=T[lang];document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i]").forEach(el=>{if(typeof L[el.dataset.i]==="string")el.textContent=L[el.dataset.i]});
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ localizeNames();form();results();say(...status);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("nakit-lang",lang)}catch(e){}applyLang()});
+async function write(){
+ if(writing){again=true;return}writing=true;
+ try{await ref.set(JSON.parse(JSON.stringify(S)));say(S.sample?"sSampleSaved":"sSaved")}
+ catch(e){say("sFail")}
+ writing=false;if(again){again=false;write()}
+}
+function changed(data){
+ if(data)S.sample=false;touched=true;results();
+ try{localStorage.setItem("nakit",JSON.stringify(S))}catch(e){}
+ if(ref){clearTimeout(timer);timer=setTimeout(write,700)}else say("sLocal");
+}
+document.addEventListener("input",e=>{
+ const el=e.target,tr=el.closest("tr[data-i]");
+ if(tr&&el.dataset.k){const k=el.dataset.k;S.items[tr.dataset.i][k]=k==="a"?parseNum(el.value):el.value;changed(true)}
+ else if(el.id==="opening"||el.id==="floor"){S[el.id]=parseNum(el.value);changed(true)}
+ else if(el.id==="start"&&el.value){S.start=el.value;changed(true)}
+ else if(["delay","rate","cost"].includes(el.id)){S[el.id]=+el.value;changed()}
+});
+document.addEventListener("change",e=>{if(e.target.dataset.k==="a"||e.target.id==="opening"||e.target.id==="floor")e.target.value=fmt(parseNum(e.target.value))});
+document.addEventListener("click",e=>{const i=e.target.dataset?.del;if(i!==undefined){S.items.splice(+i,1);form();changed(true)}});
+$("add").onclick=()=>{S.items.push(I(L.newItem,"out",0,S.start,"once"));form();changed(true);$("n"+(S.items.length-1)).select()};
+$("reset").onclick=()=>{S.delay=0;S.rate=100;S.cost=0;form();changed()};
+let armed=0;
+$("clear").onclick=e=>{const b=e.target;if(!armed){b.textContent=L.confirm;armed=setTimeout(()=>{armed=0;b.textContent=L.clear},4000);return}
+ clearTimeout(armed);armed=0;b.textContent=L.clear;Object.assign(S,{items:[],opening:0,floor:0,delay:0,rate:100,cost:0});form();changed(true)};
+$("file").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ const rows=(await f.text()).replace(/^\uFEFF/,"").split(/\r?\n/).filter(r=>r.trim()),got=[];let bad=0;
+ for(const r of rows){
+  const [n,t,a,d,fq]=r.split(";").map(s=>(s||"").trim());
+  if(/^(ad|name)$/i.test(n))continue;
+  const m=(d||"").match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})$/),iso=m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:d;
+  const low=(s,l)=>s.toLocaleLowerCase(l),find=key=>{for(const l of["tr","en"])for(const [k,v] of Object.entries(T[l][key]))if(low(v,l)===low(t2,l))return k};
+  let t2=fq||"Tek sefer";const freq=find("freq");t2=t||"";const type=find("types");
+  if(!/^\d{4}-\d\d-\d\d$/.test(iso)||!freq||!type||!parseNum(a)){bad++;continue}
+  got.push(I(n,type,parseNum(a),iso,freq));
+ }
+ if(got.length){if(S.sample)S.items=[];S.items.push(...got);form();changed(true)}
+ say("sImport",got.length,bad);e.target.value="";
+};
+try{const v=JSON.parse(localStorage.getItem("nakit"));if(v){S=clean(v);say("sLast")}}catch(e){}
+applyLang();
+(async()=>{
+ const c=window.claude;if(!c?.use)return;
+ c.use("downloads").then(dl=>{if(!dl)return;const b=$("export");b.hidden=false;b.onclick=()=>{
+  const cell=s=>{s=String(s).replace(/[;\r\n]/g," ");return /^[=+\-@]/.test(s)?"'"+s:s};
+  const csv="\uFEFF"+L.csvHead+"\n"+S.items.map(i=>[cell(i.n),L.types[i.t],i.a,i.d,L.freq[i.f]].join(";")).join("\n");
+  dl.save({filename:L.file,data:csv}).catch(()=>say("sDl"))}});
+ const db=await c.use("db");if(!db)return;
+ try{
+  const r=db.doc("plan/current"),snap=await r.get();ref=r;
+  if(snap.exists&&!touched){S=clean(snap.data());localizeNames();form();results();say("sLoaded")}
+  else if(touched)write();
+ }catch(e){say("sRead")}
+})();
+</script>
+
+</body></html>
